@@ -1,17 +1,28 @@
 class Solution {
 public:
     int totalNumbers(vector<int>& digits) {
-        int ans = 0;
-        sort(digits.begin(),digits.end());
-        do{
-            if(digits[0] == 0){
+        set<int> res;
+        for(int i =0; i <digits.size();i++){
+            if(digits[i] == 0){
                 continue;
             }
-            if(digits[2]%2 != 0){
-                continue;
+            for(int j =0; j < digits.size(); j++){
+                if(i==j){
+                    continue;
+                }
+                for(int k = 0; k < digits.size(); k++){
+                    if(j==k || k==i){
+                        continue;
+                    }
+                    if(digits[k]%2!=0){
+                        continue;
+                    }
+
+                    res.insert(100*digits[i]+10*digits[j]+digits[k]);
+                }
             }
-            ans++;
-        }while(next_permutation(digits.begin(),digits.end()));
-        return ans;
+
+        }
+        return res.size();
     }
 };
