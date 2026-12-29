@@ -8,7 +8,7 @@ public:
                 mp[nums[i]] = i;
             }
             else{
-                return {mp[target-nums[i]], i};
+                return {i,mp[target-nums[i]]};
             }
         }
         return {};

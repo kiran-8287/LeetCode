@@ -1,12 +1,27 @@
 class Solution {
 public:
     vector<int> sortArrayByParity(vector<int>& nums) {
-        int i = 0;
+        int l = 0;
+        int r = 0;
         int n = nums.size();
-        for(int j = 0; j < n; j ++){
-            if(nums[j]%2 != 1){
-                swap(nums[i],nums[j]);
-                i++;
+        while(r < n && l < n){
+            if(nums[l]%2==1){
+                while(r < n && nums[r]%2==1){
+                    r++;
+                }
+                if(r >= n){
+                    break;
+                }
+                if(l != r){
+                    swap(nums[l],nums[r]);
+                    l++;
+                    r++;
+                }
+                
+            }
+            else{
+                l++;
+                r = max(l,r);
             }
         }
         return nums;
