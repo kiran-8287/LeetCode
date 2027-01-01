@@ -1,0 +1,21 @@
+// Last updated: 1/1/2027, 6:50:38 PM
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        int n = nums.size();
+        int l = 0;
+        int r = n - 1;
+        while(l < r){
+            if(nums[l]+nums[r] == target){
+                return {l+1,r+1};
+            }
+            else if(nums[l]+nums[r] > target){
+                r--;
+            }
+            else{
+                l++;
+            }
+        }
+        return {};
+    }
+};
